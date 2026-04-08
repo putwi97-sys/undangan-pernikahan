@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wedding H & P</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family:'Playfair Display', serif;
+    background: linear-gradient(#5a0f1c, #2b0a0f);
+    color:white;
+    text-align:center;
+}
+
+#opening {
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#5a0f1c;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+h1 {
+    font-family:'Great Vibes', cursive;
+    font-size:50px;
+}
+
+.btn {
+    padding:12px 25px;
+    margin-top:20px;
+    border:none;
+    background:gold;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+.content {
+    display:none;
+    padding:20px;
+}
+
+.card {
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:20px;
+    margin:20px 0;
+}
+
+.countdown {
+    font-size:20px;
+    margin:20px 0;
+}
+
+.gallery img {
+    width:100%;
+    border-radius:15px;
+    margin:10px 0;
+}
+
+.flower {
+    position:fixed;
+    top:-10px;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    to { transform:translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+    <h1>H & P</h1>
+    <p id="guest"></p>
+    <button class="btn" onclick="openInvite()">Buka Undangan</button>
+</div>
+
+<!-- MUSIK ONLINE (FIX) -->
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<div class="content" id="content">
+
+<h1>H & P</h1>
+
+<div class="countdown" id="countdown"></div>
+
+<div class="card">
+    <h2>Putwi & Heru</h2>
+    <p>Kami mengundang Anda untuk hadir</p>
+</div>
+
+<div class="card">
+    <h2>Ngunduh Mantu</h2>
+    <p>Minggu, 12 April 2026</p>
+    <p>09.00 WIB</p>
+    <a href="https://maps.app.goo.gl/4PyGg8D3aQoQ539o6?g_st=ic">📍 Lihat Lokasi</a>
+</div>
+
+<div class="card">
+    <h2>RSVP</h2>
+    <button class="btn" onclick="kirimWA()">Konfirmasi Kehadiran</button>
+</div>
+
+</div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const nama = urlParams.get('to');
+
+if(nama){
+    document.getElementById("guest").innerHTML = "Kepada Yth. " + nama;
+}
+
+function openInvite(){
+    document.getElementById("opening").style.display="none";
+    document.getElementById("content").style.display="block";
+    document.getElementById("music").play();
+    startFlowers();
+}
+
+const targetDate = new Date("April 12, 2026 09:00:00").getTime();
+
+setInterval(()=>{
+    let now = new Date().getTime();
+    let diff = targetDate - now;
+
+    let d = Math.floor(diff/(1000*60*60*24));
+    let h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    let m = Math.floor((diff%(1000*60*60))/(1000*60));
+
+    document.getElementById("countdown").innerHTML =
+    d+" Hari "+h+" Jam "+m+" Menit";
+},1000);
+
+function kirimWA(){
+    let text = "Halo, saya akan hadir di pernikahan Heru & Putwi";
+    window.open("https://wa.me/6289688112778?text="+encodeURIComponent(text));
+}
+
+function startFlowers(){
+    setInterval(()=>{
+        let f=document.createElement("div");
+        f.className="flower";
+        f.innerHTML="🌸";
+        f.style.left=Math.random()*100+"vw";
+        f.style.animationDuration=(3+Math.random()*5)+"s";
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),8000);
+    },300);
+}
+</script>
+
+</body>
+</html>
